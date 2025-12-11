@@ -1,0 +1,9 @@
+#!/bin/bash
+
+while true; do
+  out_file=rtl-433-$(date +%F-%T).raw
+  rtl_433 -C customary -M time:utc -M time:iso -f 915M -f 433.92M -H 90 -T 3600 -F json:${out_file}
+  
+  # this filters specific devices we see and know are not ours
+  # perl -ne 'next if /Acurite-609TXC|LaCross.*26,|inFactory-TH.*36,|Acurite-Tower.*8196/;print' >> 
+done
